@@ -20,5 +20,6 @@ interface NavSection {
 export class Sidebar {
   protected readonly sections: NavSection[] = [
     { items: [{ label: 'Dashboard', path: '/dashboard' }] },
+    { title: 'Encode', items: [{ label: 'Workouts', path: '/workouts/new' }] },
   ];
 }

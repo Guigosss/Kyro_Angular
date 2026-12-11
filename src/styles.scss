@@ -19,10 +19,26 @@
   --font-logo: "Space Grotesk", system-ui, sans-serif;
 
   --radius-control: 6px;
+  --radius-card: 8px;
 }
 
 @layer base {
   body {
     @apply bg-canvas text-ink font-sans tabular-nums;
+  }
+}
+
+//- Reuse classes
+@layer components {
+  .btn {
+    @apply inline-flex h-10 cursor-pointer items-center justify-center rounded-control px-4 text-sm font-medium;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent/90;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-surface text-ink hover:bg-active;
   }
 }
