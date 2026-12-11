@@ -1,0 +1,13 @@
+<div class="flex min-h-screen">
+  <!-- Fixed width, remains visible when the page scrolls -->
+  <app-sidebar class="sticky top-0 h-screen w-60 shrink-0" />
+
+  <!-- Right -->
+  <div class="flex min-w-0 flex-1 flex-col">
+    <app-header />
+    <main class="flex-1 p-6">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </div>
+</div>

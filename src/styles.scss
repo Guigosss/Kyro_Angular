@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+@theme {
+  //- Fond
+  --color-canvas: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-line: #dadde2;
+  --color-active: #e9ecf0;
+
+  //- Text
+  --color-ink: #1d2127;
+  --color-soft: #4b5360;
+  --color-muted: #5b6472;
+
+  //- Logo
+  --color-accent: #c8323c;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-logo: "Space Grotesk", system-ui, sans-serif;
+
+  --radius-control: 6px;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans tabular-nums;
+  }
+}

@@ -1,0 +1,22 @@
+<aside class="flex h-full flex-col border-r border-line bg-surface">
+  
+  <a routerLink="/dashboard" class="px-6 py-5 font-logo text-[26px] leading-none font-bold text-accent">Kyro</a>
+
+  <nav class="flex flex-col gap-6 px-3 text-sm text-soft">
+    @for (section of sections; track $index) {
+      <div class="flex flex-col gap-1">
+        @if (section.title) {
+          <p class="px-3 pb-1 text-xs font-medium tracking-wide text-muted uppercase">{{ section.title }}</p>
+        }
+        @for (item of section.items; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="bg-active font-semibold text-ink"
+            class="flex h-9 items-center rounded-control px-3 hover:bg-active hover:text-ink"
+          >{{ item.label }}</a>
+        }
+      </div>
+    }
+  </nav>
+
+</aside>
