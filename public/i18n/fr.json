@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "encode": "Encoder",
+    "dashboard": "Tableau de bord",
+    "workouts": "Séances"
+  },
+  "pages": {
+    "dashboard": "Tableau de bord",
+    "newWorkout": "Nouvelle séance"
+  },
+  "header": {
+    "breadcrumb": "Breadcrumb",
+    "language": "Langue"
+  },
+  "workout": {
+    "nameLabel": "Nom de la séance",
+    "dateLabel": "Date de la séance",
+    "duration": "Durée",
+    "pause": "Pause",
+    "cancel": "Annuler",
+    "finish": "Terminer la séance",
+    "recordE1rm": "Record e1RM {{ value }} kg",
+    "rest": "Repos {{ time }}",
+    "restTimer": "Temps de repos",
+    "summary": "Résumé"
+  }
+}
