@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "encode": "Encode",
+    "dashboard": "Dashboard",
+    "workouts": "Workouts"
+  },
+  "pages": {
+    "dashboard": "Dashboard",
+    "newWorkout": "New workout"
+  },
+  "header": {
+    "breadcrumb": "Breadcrumb",
+    "language": "Language"
+  },
+  "workout": {
+    "nameLabel": "Workout name",
+    "dateLabel": "Workout date",
+    "duration": "Duration",
+    "pause": "Pause",
+    "cancel": "Cancel",
+    "finish": "Finish session",
+    "recordE1rm": "e1RM record {{ value }} kg",
+    "rest": "Rest {{ time }}",
+    "restTimer": "Rest timer",
+    "summary": "Summary"
+  }
+}

@@ -1,24 +1,25 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 interface NavItem {
-  label: string;
+  labelKey: string;
   path: string;
 }
 
 interface NavSection {
-  title?: string;
+  titleKey?: string;
   items: NavItem[];
 }
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   selector: 'app-sidebar',
   styleUrl: './sidebar.scss',
   templateUrl: './sidebar.html',
 })
 export class Sidebar {
   protected readonly sections: NavSection[] = [
-    { items: [{ label: 'Dashboard', path: '/dashboard' }] },
+    { items: [{ labelKey: 'nav.dashboard', path: '/dashboard' }] },
   ];
 }
