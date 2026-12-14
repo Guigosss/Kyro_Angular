@@ -1,10 +1,25 @@
 <header class="flex h-14 items-center justify-between border-b border-line bg-surface px-6">
 
   <!-- Breadcrumb -->
-  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm">
+  <nav [attr.aria-label]="'header.breadcrumb' | transloco" class="flex items-center gap-2 text-sm">
     <span class="text-muted">Kyro</span>
     <span class="text-line">/</span>
-    <span class="font-medium text-ink">{{ pageTitle() }}</span>
+    <span class="font-medium text-ink">@if (pageTitle()) {
+        {{ pageTitle() | transloco }}
+      }</span>
   </nav>
+
+  <!-- Language switch -->
+  <div role="group" [attr.aria-label]="'header.language' | transloco" class="flex rounded-control border border-line p-0.5 text-xs font-medium">
+    @for (lang of language.available; track lang) {
+      <button
+        type="button"
+        class="h-7 cursor-pointer rounded-control px-2.5 uppercase"
+        [class]="language.current() === lang ? 'bg-active text-ink' : 'text-muted hover:text-ink'"
+        [attr.aria-pressed]="language.current() === lang"
+        (click)="language.use(lang)"
+      >{{ lang }}</button>
+    }
+  </div>
 
 </header>

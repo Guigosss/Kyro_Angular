@@ -9,7 +9,7 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: Dashboard, title: 'Dashboard' },
+      { path: 'dashboard', component: Dashboard, title: 'pages.dashboard' },
       { path: 'workouts/new', component: NewWorkout, title: 'New workout' },
     ],
   },
