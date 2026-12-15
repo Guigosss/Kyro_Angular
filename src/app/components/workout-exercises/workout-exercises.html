@@ -1,23 +1,84 @@
 <div class="flex flex-col gap-4">
-
-  <div class="rounded-card border border-line bg-surface p-5">
-    <div class="flex items-center justify-between gap-4 mb-4">
-      <h2>Bench Press</h2>
-      <div class="flex gap-3 items-center">
-        <span class="font-semibold">Record e1RM 130.0 kg</span>
-        <button class="btn btn-secondary">Repos 02:00</button>
+  @for (exercise of exercises(); track exercise.id) {
+    <div class="rounded-card border border-line bg-surface p-5">
+      <!-- Title -->
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="font-semibold">{{ exercise.name }}</h2>
+        <button type="button" class="btn btn-secondary">Rest 02:00</button>
       </div>
-    </div>
-  </div>
 
-  <div class="rounded-card border border-line bg-surface p-5">
-    <div class="flex items-center justify-between gap-4 mb-4">
-      <h2>Incliné Haltères</h2>
-      <div class="flex gap-3 items-center">
-        <span class="font-semibold">Record e1RM 46.0 kg</span>
-        <button class="btn btn-secondary">Repos 02:00</button>
+      <!-- Column names -->
+      <div class="grid grid-cols-[48px_1fr_1fr_40px_40px] gap-3 text-center text-xs text-muted mb-2">
+        <span>Set</span>
+        <span>Kg</span>
+        <span>Reps</span>
       </div>
-    </div>
-  </div>
 
+      <!-- Sets -->
+      @for (set of exercise.sets(); track set) {
+        <div
+          class="grid grid-cols-[48px_1fr_1fr_40px_40px] items-center gap-3 rounded-control py-1 text-center"
+          [class.bg-green-50]="set.done()"
+        >
+          <span class="font-semibold">{{ $index + 1 }}</span>
+
+          <input
+            type="number"
+            min="0"
+            step="0.5"
+            class="h-10 w-full border border-line rounded-control bg-surface text-center font-semibold"
+            aria-label="Weight"
+            [(ngModel)]="set.weight"
+          />
+          <input
+            type="number"
+            min="1"
+            class="h-10 w-full border border-line rounded-control bg-surface text-center font-semibold"
+            aria-label="Reps"
+            [(ngModel)]="set.reps"
+          />
+
+          <button
+            type="button"
+            class="h-9 w-9 cursor-pointer rounded-control border border-line"
+            [class.bg-green-700]="set.done()"
+            [class.text-white]="set.done()"
+            aria-label="Validate set"
+            (click)="toggleDone(set)"
+          >
+            {{ set.done() ? '✓' : '' }}
+          </button>
+          <button
+            type="button"
+            class="cursor-pointer text-muted"
+            aria-label="Remove set"
+            (click)="removeSet(exercise, set)"
+          >
+            ✕
+          </button>
+        </div>
+      }
+
+      <button
+        type="button"
+        class="mt-3 cursor-pointer text-sm font-semibold text-accent"
+        (click)="addSet(exercise)"
+      >
+        + Add set
+      </button>
+    </div>
+  }
+
+  <!-- Add exercise -->
+  <select
+    #choice
+    class="h-10 w-56 border border-line rounded-control bg-surface text-sm px-3"
+    aria-label="Add exercise"
+    (change)="addExercise(+choice.value); choice.value = ''"
+  >
+    <option value="">Add exercise</option>
+    @for (exercise of allExercises(); track exercise.id) {
+      <option [value]="exercise.id">{{ exercise.name }}</option>
+    }
+  </select>
 </div>

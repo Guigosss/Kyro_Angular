@@ -6,25 +6,31 @@
     <input
       type="text"
       class="h-10 w-48 border border-line rounded-control bg-surface text-sm px-3"
-      value="Push Day"
+      placeholder="Workout name"
       aria-label="Workout Name"
+      [(ngModel)]="name"
     />
     <input
       type="date"
       class="h-10 border border-line rounded-control bg-surface text-sm px-3"
       aria-label="Workout Date"
+      [(ngModel)]="date"
     />
   </div>
 
   <!-- Right -->
   <div class="flex items-center gap-3">
     <div class="flex gap-4 items-center border border-line rounded-card bg-surface pl-4 pr-1.5 py-1.5">
-      <span class="text-xs text-muted">Duration</span>
-      <span class="text-xl font-semibold">00:00:00</span>
-      <button type="button" class="btn btn-secondary">Pause</button>
+      <div class="flex flex-col">
+        <span class="text-xs text-muted">Duration</span>
+        <span class="text-xl leading-none font-semibold">{{ formatTime(seconds()) }}</span>
+      </div>
+      <button type="button" class="btn btn-secondary" (click)="togglePause()">
+        {{ isRunning() ? 'Pause' : 'Resume' }}
+      </button>
     </div>
 
-    <button type="button" class="btn btn-secondary">Cancel</button>
+    <a routerLink="/dashboard" class="btn btn-secondary">Cancel</a>
     <button type="button" class="btn btn-primary">Finish session</button>
   </div>
 </div>
