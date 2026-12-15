@@ -10,7 +10,8 @@
   },
   "header": {
     "breadcrumb": "Breadcrumb",
-    "language": "Language"
+    "language": "Language",
+    "logout": "Log Out"
   },
   "workout": {
     "nameLabel": "Workout name",
