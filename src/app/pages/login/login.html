@@ -1,0 +1,38 @@
+<div class="flex min-h-screen items-center justify-center p-4">
+  <form
+    class="flex w-full max-w-sm flex-col gap-4 rounded-card border border-line bg-surface p-6"
+    (ngSubmit)="submit()"
+  >
+    <h1 class="text-2xl font-semibold">Log in</h1>
+
+    <label class="flex flex-col gap-1 text-sm">
+      Username
+      <input
+        type="text"
+        name="username"
+        autocomplete="username"
+        class="h-10 border border-line rounded-control px-3"
+        [(ngModel)]="username"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1 text-sm">
+      Password
+      <input
+        type="password"
+        name="password"
+        autocomplete="current-password"
+        class="h-10 border border-line rounded-control px-3"
+        [(ngModel)]="password"
+      />
+    </label>
+
+    @if (errorMessage()) {
+      <p class="text-sm text-accent">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary" [disabled]="!username() || !password()">
+      Log in
+    </button>
+  </form>
+</div>

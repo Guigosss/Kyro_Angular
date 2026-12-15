@@ -10,7 +10,8 @@
   },
   "header": {
     "breadcrumb": "Breadcrumb",
-    "language": "Langue"
+    "language": "Langue",
+    "logout": "Se déconnecter"
   },
   "workout": {
     "nameLabel": "Nom de la séance",

@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageService } from '../../core/i18n/language';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -13,6 +14,7 @@ import { LanguageService } from '../../core/i18n/language';
 export class Header {
   private readonly router = inject(Router);
   protected readonly language = inject(LanguageService);
+  protected readonly authService = inject(AuthService);
 
   protected readonly pageTitle = signal('');
 
@@ -22,6 +24,11 @@ export class Header {
         this.pageTitle.set(this.findPageTitle());
       }
     });
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 
   private findPageTitle(): string {
