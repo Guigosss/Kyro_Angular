@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ExerciseDto } from '../../models/exercise-dto';
 import { WorkoutExercise, WorkoutSet } from '../../models/workout-exercise';
@@ -7,7 +7,6 @@ import { ExerciseService } from '../../services/exercise.service';
 @Component({
   imports: [FormsModule],
   selector: 'app-workout-exercises',
-  styleUrl: './workout-exercises.scss',
   templateUrl: './workout-exercises.html',
 })
 export class WorkoutExercises implements OnInit {
@@ -15,6 +14,8 @@ export class WorkoutExercises implements OnInit {
 
   allExercises = signal<ExerciseDto[]>([]);
   exercises = signal<WorkoutExercise[]>([]);
+
+  startRest = output();
 
   ngOnInit() {
     this.exerciseService.findAll().subscribe((page) => {
@@ -48,5 +49,9 @@ export class WorkoutExercises implements OnInit {
 
   toggleDone(set: WorkoutSet) {
     set.done.update((done) => !done);
+
+    if (set.done()) {
+      this.startRest.emit();
+    }
   }
 }
