@@ -1,0 +1,67 @@
+<h1 class="text-2xl font-semibold mb-4">{{ 'pages.workouts' | transloco }}</h1>
+
+<div class="rounded-card border border-line bg-surface p-5">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <p class="text-sm text-muted first-letter:uppercase">
+      {{ today.toLocaleDateString(language.current(), { month: 'long' }) }} :
+      <span class="font-semibold text-ink">{{ monthSessions().length }}</span> {{ 'workouts.monthWorkouts' | transloco }},
+      <span class="font-semibold text-ink">{{ monthSets() }}</span> {{ 'workouts.monthSets' | transloco }},
+      <span class="font-semibold text-ink">{{ monthVolume() | number }} kg</span>
+    </p>
+
+    <select
+      #choice
+      class="h-10 border border-line rounded-control bg-surface text-sm px-3"
+      [attr.aria-label]="'workouts.period' | transloco"
+      (change)="changePeriod(choice.value)"
+    >
+      @for (name of periods; track name) {
+        <option [value]="name">{{ 'workouts.' + name | transloco }}</option>
+      }
+    </select>
+  </div>
+
+  <table class="w-full text-left text-sm">
+    <thead>
+      <tr class="border-b border-line text-xs text-muted">
+        <th class="py-2">Date</th>
+        <th class="py-2">{{ 'workouts.name' | transloco }}</th>
+        <th class="py-2">{{ 'workouts.exercises' | transloco }}</th>
+        <th class="py-2">{{ 'workouts.sets' | transloco }}</th>
+        <th class="py-2">Volume</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (session of pageSessions(); track session.id) {
+        <tr class="border-b border-line hover:bg-canvas">
+          <td class="py-3 font-medium first-letter:uppercase">{{ session.date | toDayLabel: language.current() }}</td>
+          <td class="py-3">{{ session.nom }}</td>
+          <td class="py-3 text-soft">{{ session.exercises.length }}</td>
+          <td class="py-3 text-soft">{{ countSets(session) }}</td>
+          <td class="py-3">{{ volume(session) ? (volume(session) | number) + ' kg' : '–' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="py-6 text-center text-muted">{{ 'workouts.empty' | transloco }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (totalPages() > 1) {
+    <div class="mt-4 flex items-center justify-center gap-3 text-sm text-muted">
+      <button type="button" class="btn btn-secondary disabled:opacity-50" [disabled]="pageNumber() === 0" (click)="previous()">
+        {{ 'workouts.previous' | transloco }}
+      </button>
+      <span>{{ pageNumber() + 1 }} / {{ totalPages() }}</span>
+      <button
+        type="button"
+        class="btn btn-secondary disabled:opacity-50"
+        [disabled]="pageNumber() === totalPages() - 1"
+        (click)="next()"
+      >
+        {{ 'workouts.next' | transloco }}
+      </button>
+    </div>
+  }
+</div>
