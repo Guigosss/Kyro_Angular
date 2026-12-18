@@ -21,6 +21,12 @@ interface NavSection {
 export class Sidebar {
   protected readonly sections: NavSection[] = [
     { items: [{ labelKey: 'nav.dashboard', path: '/dashboard' }] },
-    { titleKey: 'Encode', items: [{ labelKey: 'Workouts', path: '/workouts/new' }] },
+    { titleKey: 'nav.encode', items: [
+        { labelKey: 'nav.workouts', path: 'workouts' },
+        { labelKey: 'nav.exercises',  path: 'exercises' },
+        { labelKey: 'nav.routines', path: 'routines' },
+      ]
+    },
+    { titleKey: 'nav.analyze', items: []}
   ];
 }

@@ -1,0 +1,22 @@
+//- The row that follows the mouse
+.cdk-drag-preview {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  padding-inline: 12px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+}
+
+//- The empty place where the row will land
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+//- The other rows slide smoothly to make room
+.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 200ms ease;
+}
+
+//- The row moves smoothly to its place when released
+.cdk-drag-animating {
+  transition: transform 200ms ease;
+}

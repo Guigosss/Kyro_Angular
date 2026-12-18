@@ -1,0 +1,89 @@
+<div class="mb-5 flex flex-wrap items-center gap-3">
+  <input
+    type="text"
+    class="h-10 min-w-0 flex-1 rounded-control border border-line bg-surface px-3 font-semibold"
+    [placeholder]="'routines.name' | transloco"
+    [attr.aria-label]="'routines.name' | transloco"
+    [(ngModel)]="name"
+  />
+
+  @if (routine()) {
+    <button type="button" class="btn btn-secondary" (click)="showConfirm.set(true)">{{ 'routines.delete' | transloco }}</button>
+  }
+  <button
+    type="button"
+    class="btn btn-primary disabled:cursor-not-allowed disabled:opacity-50"
+    [disabled]="!name().trim() || exercises().length === 0"
+    (click)="save()"
+  >{{ 'routines.save' | transloco }}</button>
+</div>
+
+@if (errorMessage()) {
+  <p class="mb-4 text-sm text-accent">{{ errorMessage() | transloco }}</p>
+}
+
+<!-- Exercises -->
+<ul class="mb-4 border-t border-line" cdkDropList (cdkDropListDropped)="drop($event)">
+  @for (exercise of exercises(); track exercise.id) {
+    <li cdkDrag class="flex items-center gap-3 border-b border-line bg-surface py-3">
+      <span
+        cdkDragHandle
+        class="flex h-8 w-5 cursor-grab items-center justify-center text-muted hover:text-ink active:cursor-grabbing"
+        [attr.aria-label]="'routines.move' | transloco"
+      >⋮⋮</span>
+
+      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        <span class="font-medium">{{ exercise.name | transloco }}</span>
+        @for (group of exercise.muscleGroups; track group) {
+          <span class="rounded px-2 py-0.5 text-xs font-semibold" [class]="colors[group]">{{ group | transloco }}</span>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-control text-muted hover:bg-canvas hover:text-accent"
+        [attr.aria-label]="'routines.delete' | transloco"
+        (click)="remove(exercise.id)"
+      >✕</button>
+    </li>
+  }
+</ul>
+
+<!-- Add an exercise -->
+<div class="relative w-full sm:w-72">
+  <input
+    type="search"
+    class="h-10 w-full rounded-control border border-line bg-surface px-3 text-sm"
+    [placeholder]="'+ ' + ('routines.add' | transloco)"
+    [attr.aria-label]="'routines.add' | transloco"
+    [(ngModel)]="search"
+    (keydown.enter)="results().length && add(results()[0].id)"
+    (keydown.escape)="search.set('')"
+  />
+
+  @if (search().trim()) {
+    <ul class="absolute z-10 mt-1 w-full overflow-hidden rounded-control border border-line bg-surface shadow-sm">
+      @for (exercise of results(); track exercise.id) {
+        <li>
+          <button
+            type="button"
+            class="w-full cursor-pointer px-3 py-2 text-left text-sm hover:bg-canvas"
+            (click)="add(exercise.id)"
+          >{{ exercise.name | transloco }}</button>
+        </li>
+      } @empty {
+        <li class="px-3 py-2 text-sm text-muted">{{ 'routines.noResult' | transloco }}</li>
+      }
+    </ul>
+  }
+</div>
+
+<!-- Confirmation before deleting -->
+@if (showConfirm()) {
+  <app-confirm-dialog
+    [message]="'routines.confirmDelete' | transloco: { name: routine()?.name }"
+    confirmLabel="routines.delete"
+    (confirmed)="delete()"
+    (cancelled)="showConfirm.set(false)"
+  />
+}

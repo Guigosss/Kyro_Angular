@@ -1,0 +1,36 @@
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold">{{ 'pages.routines' | transloco }}</h1>
+  <button type="button" class="btn btn-primary" (click)="startCreate()">
+    {{ 'routines.new' | transloco }}
+  </button>
+</div>
+
+<div class="grid grid-cols-12 gap-6">
+
+  <!-- Left (LIST) -->
+  <div class="col-span-12 self-start rounded-card border border-line bg-surface p-2 lg:col-span-4">
+    @for (routine of routines(); track routine.id) {
+      <button
+        type="button"
+        (click)="select(routine.id)"
+        [class]="routine.id === selectedId() ? 'bg-accent/10 before:bg-accent' : 'hover:bg-canvas'"
+        class="relative flex w-full cursor-pointer items-center justify-between rounded-control px-4 py-3 text-left before:absolute before:top-3 before:bottom-3 before:left-0 before:w-[3px] before:rounded-full"
+      >
+        <span [class]="routine.id === selectedId() ? 'font-semibold text-accent' : 'font-medium'">{{ routine.name }}</span>
+        <span class="text-xs text-muted">{{ routine.exercises.length }} {{ 'routines.exercises' | transloco }}</span>
+      </button>
+    } @empty {
+      <p class="py-6 text-center text-sm text-muted">{{ 'routines.empty' | transloco }}</p>
+    }
+  </div>
+
+  <!-- Right (EDITOR) -->
+  <div class="col-span-12 rounded-card border border-line bg-surface p-5 lg:col-span-8">
+    @if (selected() || creating()) {
+      <app-routine-editor [routine]="selected()" (saved)="handleSaved()" />
+    } @else {
+      <p class="py-10 text-center text-sm text-muted">{{ 'routines.select' | transloco }}</p>
+    }
+  </div>
+
+</div>
