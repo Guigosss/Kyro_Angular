@@ -1,0 +1,87 @@
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold">{{ 'pages.exercises' | transloco }}</h1>
+  <button type="button" class="btn btn-primary" (click)="showForm.set(true)">
+    {{ 'pages.newExercise' | transloco }}
+  </button>
+</div>
+
+<div class="rounded-card border border-line bg-surface p-5">
+  <table class="w-full text-left text-sm">
+    <thead>
+      <tr class="border-b border-line text-xs text-muted">
+        <th class="py-2">{{ 'exercises.name' | transloco }}</th>
+        <th class="py-2">{{ 'exercises.groups' | transloco }}</th>
+        <th class="py-2">{{ 'exercises.measure' | transloco }}</th>
+        <th class="py-2">{{ 'exercises.last' | transloco }}</th>
+        <th class="py-2">{{ 'exercises.sets' | transloco }}</th>
+        <th class="py-2">{{ 'exercises.best' | transloco }}</th>
+        <th class="py-2">{{ 'exercises.origin' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (exercise of pageExercises(); track exercise.id) {
+        <tr class="border-b border-line hover:bg-canvas">
+          <td class="py-3 font-medium">{{ exercise.name | transloco }}</td>
+          <td class="py-3">
+            <div class="flex flex-wrap gap-1">
+              @for (group of exercise.muscleGroups; track group) {
+                <span class="rounded px-2 py-1 text-xs font-semibold" [class]="colors[group]">
+                  {{ group | transloco }}
+                </span>
+              } @empty {
+                –
+              }
+            </div>
+          </td>
+          <td class="py-3 text-soft">{{ 'measures.' + exercise.measure | transloco }}</td>
+          <td class="py-3 text-soft first-letter:uppercase">
+            @if (lastDate(exercise.id); as date) {
+              {{ date | toDayLabel: language.current() }}
+            } @else {
+              –
+            }
+          </td>
+          <td class="py-3 text-soft">{{ exerciseSets(exercise.id).length }}</td>
+          <td class="py-3">{{ maxWeight(exercise.id) ? maxWeight(exercise.id) + ' kg' : '–' }}</td>
+          <td class="py-3">
+            @if (exercise.personal) {
+              <span class="font-semibold text-accent">{{ 'exercises.personal' | transloco }}</span>
+            } @else {
+              <span class="text-muted">{{ 'exercises.catalog' | transloco }}</span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="py-6 text-center text-muted">{{ 'exercises.empty' | transloco }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (totalPages() > 1) {
+    <div class="mt-4 flex items-center justify-center gap-3 text-sm text-muted">
+      <button
+        type="button"
+        class="btn btn-secondary disabled:opacity-50"
+        [disabled]="pageNumber() === 0"
+        (click)="previous()"
+      >
+        {{ 'workouts.previous' | transloco }}
+      </button>
+      <span>{{ pageNumber() + 1 }} / {{ totalPages() }}</span>
+      <button
+        type="button"
+        class="btn btn-secondary disabled:opacity-50"
+        [disabled]="pageNumber() === totalPages() - 1"
+        (click)="next()"
+      >
+        {{ 'workouts.next' | transloco }}
+      </button>
+    </div>
+  }
+</div>
+
+@if (showForm()) {
+  <app-exercise-form (created)="handleCreated()" (closed)="showForm.set(false)" />
+}
