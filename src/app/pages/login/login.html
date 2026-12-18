@@ -3,10 +3,10 @@
     class="flex w-full max-w-sm flex-col gap-4 rounded-card border border-line bg-surface p-6"
     (ngSubmit)="submit()"
   >
-    <h1 class="text-2xl font-semibold">Log in</h1>
+    <h1 class="text-2xl font-semibold">{{ 'pages.login' | transloco }}</h1>
 
     <label class="flex flex-col gap-1 text-sm">
-      Username
+      {{ 'login.username' | transloco }}
       <input
         type="text"
         name="username"
@@ -17,7 +17,7 @@
     </label>
 
     <label class="flex flex-col gap-1 text-sm">
-      Password
+      {{ 'login.password' | transloco }}
       <input
         type="password"
         name="password"
@@ -28,11 +28,11 @@
     </label>
 
     @if (errorMessage()) {
-      <p class="text-sm text-accent">{{ errorMessage() }}</p>
+      <p class="text-sm text-accent">{{ errorMessage() | transloco }}</p>
     }
 
     <button type="submit" class="btn btn-primary" [disabled]="!username() || !password()">
-      Log in
+      {{ 'login.submit' | transloco }}
     </button>
   </form>
 </div>

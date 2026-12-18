@@ -1,18 +1,24 @@
 <aside class="flex h-full flex-col border-r border-line bg-surface">
-  
-  <a routerLink="/dashboard" class="px-6 py-5 font-logo text-[26px] leading-none font-bold text-accent">Kyro</a>
 
-  <nav class="flex flex-col gap-6 px-3 text-sm text-soft">
+  <!-- Logo -->
+  <a routerLink="/dashboard" class="flex items-center gap-2.5 px-6 py-5">
+    <span class="h-6 w-1.5 rounded-full bg-accent"></span>
+    <span class="text-2xl font-bold tracking-tight text-ink">Kyro</span>
+  </a>
+
+  <nav class="flex flex-col gap-6 px-4 pt-2 text-sm text-soft">
     @for (section of sections; track $index) {
       <div class="flex flex-col gap-1">
         @if (section.titleKey) {
-          <p class="px-3 pb-1 text-xs font-medium tracking-wide text-muted uppercase">{{ section.titleKey | transloco }}</p>
+          <p class="px-3 pb-1 text-[11px] font-semibold tracking-widest text-muted uppercase">
+            {{ section.titleKey | transloco }}
+          </p>
         }
         @for (item of section.items; track item.path) {
           <a
             [routerLink]="item.path"
-            routerLinkActive="bg-active font-semibold text-ink"
-            class="flex h-9 items-center rounded-control px-3 hover:bg-active hover:text-ink"
+            routerLinkActive="bg-accent/10 font-semibold text-accent before:bg-accent"
+            class="relative flex h-9 items-center rounded-control px-3 transition-colors hover:bg-canvas hover:text-ink before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-full"
           >{{ item.labelKey | transloco }}</a>
         }
       </div>
