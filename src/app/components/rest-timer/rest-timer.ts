@@ -1,7 +1,8 @@
 import { Component, OnDestroy, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [],
+  imports: [TranslocoPipe],
   selector: 'app-rest-timer',
   templateUrl: './rest-timer.html',
 })

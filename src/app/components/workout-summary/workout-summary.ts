@@ -1,8 +1,10 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { WorkoutExercise } from '../../models/workout-exercise';
 
 @Component({
-  imports: [],
+  imports: [DecimalPipe, TranslocoPipe],
   selector: 'app-workout-summary',
   templateUrl: './workout-summary.html',
 })

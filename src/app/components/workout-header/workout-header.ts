@@ -1,9 +1,10 @@
-import { Component, OnDestroy, signal } from '@angular/core';
+import { Component, OnDestroy, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, TranslocoPipe],
   selector: 'app-workout-header',
   styleUrl: './workout-header.scss',
   templateUrl: './workout-header.html',
@@ -14,6 +15,8 @@ export class WorkoutHeader implements OnDestroy {
 
   seconds = signal(0);
   isRunning = signal(true);
+
+  finished = output();
 
   timer = setInterval(() => {
     if (this.isRunning()) {

@@ -1,36 +1,38 @@
-<h1 class="mb-6 text-2xl font-semibold">New workout</h1>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-semibold">{{ 'pages.newWorkout' | transloco }}</h1>
 
-<div class="flex justify-between">
+  <div class="flex gap-3">
+    <a routerLink="/workouts" class="btn btn-secondary">{{ 'workout.cancel' | transloco }}</a>
+    <button type="button" class="btn btn-primary" (click)="finished.emit()">{{ 'workout.finish' | transloco }}</button>
+  </div>
+</div>
+
+<div class="flex flex-wrap items-center justify-between gap-4 rounded-card border border-line bg-surface p-5">
   <!-- Left -->
-  <div class="flex items-center gap-4">
+  <div class="flex flex-wrap items-center gap-3">
     <input
       type="text"
-      class="h-10 w-48 border border-line rounded-control bg-surface text-sm px-3"
-      placeholder="Workout name"
-      aria-label="Workout Name"
+      class="h-10 w-60 border border-line rounded-control bg-surface text-sm px-3"
+      [placeholder]="'workout.nameLabel' | transloco"
+      [attr.aria-label]="'workout.nameLabel' | transloco"
       [(ngModel)]="name"
     />
     <input
       type="date"
       class="h-10 border border-line rounded-control bg-surface text-sm px-3"
-      aria-label="Workout Date"
+      [attr.aria-label]="'workout.dateLabel' | transloco"
       [(ngModel)]="date"
     />
   </div>
 
   <!-- Right -->
-  <div class="flex items-center gap-3">
-    <div class="flex gap-4 items-center border border-line rounded-card bg-surface pl-4 pr-1.5 py-1.5">
-      <div class="flex flex-col">
-        <span class="text-xs text-muted">Duration</span>
-        <span class="text-xl leading-none font-semibold">{{ formatTime(seconds()) }}</span>
-      </div>
-      <button type="button" class="btn btn-secondary" (click)="togglePause()">
-        {{ isRunning() ? 'Pause' : 'Resume' }}
-      </button>
+  <div class="flex items-center gap-4">
+    <div class="flex flex-col">
+      <span class="text-xs text-muted">{{ 'workout.duration' | transloco }}</span>
+      <span class="text-xl leading-none font-semibold">{{ formatTime(seconds()) }}</span>
     </div>
-
-    <a routerLink="/dashboard" class="btn btn-secondary">Cancel</a>
-    <button type="button" class="btn btn-primary">Finish session</button>
+    <button type="button" class="btn btn-secondary" (click)="togglePause()">
+      {{ (isRunning() ? 'workout.pause' : 'workout.resume') | transloco }}
+    </button>
   </div>
 </div>

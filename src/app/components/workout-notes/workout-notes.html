@@ -1,0 +1,14 @@
+<div class="rounded-card border border-line bg-surface p-5 text-sm">
+  <label for="workout-notes" class="mb-2 block text-base font-semibold">{{ 'workout.notes' | transloco }}</label>
+
+  <textarea
+    id="workout-notes"
+    rows="4"
+    class="w-full resize-none rounded-control border border-line bg-surface p-3"
+    [maxlength]="maxLength"
+    [placeholder]="'workout.notesPlaceholder' | transloco"
+    [(ngModel)]="notes"
+  ></textarea>
+
+  <p class="mt-1 text-right text-xs text-muted">{{ notes().length }} / {{ maxLength }}</p>
+</div>

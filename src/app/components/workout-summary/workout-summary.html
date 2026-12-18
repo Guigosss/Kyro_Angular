@@ -1,16 +1,16 @@
-<div class="rounded-card border border-line bg-surface p-4">
-  <h2 class="mb-2 text-sm font-semibold">Summary</h2>
+<div class="rounded-card border border-line bg-surface p-5 text-sm">
+  <h2 class="mb-2 text-base font-semibold">{{ 'workout.summary' | transloco }}</h2>
 
-  <div class="flex justify-between border-b border-line py-2 text-sm">
-    <span class="text-soft">Exercises</span>
+  <p class="flex justify-between border-b border-line py-2">
+    <span class="text-muted">{{ 'workout.exercises' | transloco }}</span>
     <span class="font-semibold">{{ exercises().length }}</span>
-  </div>
-  <div class="flex justify-between border-b border-line py-2 text-sm">
-    <span class="text-soft">Completed sets</span>
+  </p>
+  <p class="flex justify-between border-b border-line py-2">
+    <span class="text-muted">{{ 'workout.completedSets' | transloco }}</span>
     <span class="font-semibold">{{ doneSets().length }} / {{ allSets().length }}</span>
-  </div>
-  <div class="flex justify-between py-2 text-sm">
-    <span class="text-soft">Volume</span>
-    <span class="font-semibold">{{ volume() }} kg</span>
-  </div>
+  </p>
+  <p class="flex justify-between pt-2">
+    <span class="text-muted">Volume</span>
+    <span class="font-semibold">{{ volume() | number }} kg</span>
+  </p>
 </div>
