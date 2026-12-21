@@ -3,7 +3,7 @@
   (keydown.escape)="closed.emit()"
 >
   <form
-    class="flex w-full max-w-md flex-col gap-4 rounded-card border border-line bg-surface p-5 text-sm"
+    class="card flex w-full max-w-md flex-col gap-4 text-sm"
     role="dialog"
     aria-modal="true"
     aria-labelledby="form-title"
@@ -19,7 +19,7 @@
         name="name"
         maxlength="255"
         autofocus
-        class="h-10 border border-line rounded-control px-3"
+        class="field"
         [(ngModel)]="name"
       />
     </label>

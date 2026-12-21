@@ -5,7 +5,11 @@
   </button>
 </div>
 
-<div class="rounded-card border border-line bg-surface p-5">
+@if (errorMessage()) {
+  <p class="alert mb-4">{{ errorMessage() | transloco }}</p>
+}
+
+<div class="card">
   <table class="w-full text-left text-sm">
     <thead>
       <tr class="border-b border-line text-xs text-muted">
@@ -16,24 +20,113 @@
         <th class="py-2">{{ 'exercises.sets' | transloco }}</th>
         <th class="py-2">{{ 'exercises.best' | transloco }}</th>
         <th class="py-2">{{ 'exercises.origin' | transloco }}</th>
+        <th class="w-10 py-2"></th>
       </tr>
     </thead>
     <tbody>
       @for (exercise of pageExercises(); track exercise.id) {
         <tr class="border-b border-line hover:bg-canvas">
-          <td class="py-3 font-medium">{{ exercise.name | transloco }}</td>
-          <td class="py-3">
-            <div class="flex flex-wrap gap-1">
-              @for (group of exercise.muscleGroups; track group) {
-                <span class="rounded px-2 py-1 text-xs font-semibold" [class]="colors[group]">
-                  {{ group | transloco }}
-                </span>
-              } @empty {
-                –
-              }
-            </div>
+          <!-- Name -->
+          <td class="py-2 pr-3 font-medium">
+            @if (isEditing(exercise.id, 'name')) {
+              <input
+                #editInput
+                type="text"
+                maxlength="255"
+                class="field w-full"
+                [attr.aria-label]="'exercises.name' | transloco"
+                [(ngModel)]="editName"
+                (blur)="saveEdit()"
+                (keydown.enter)="saveEdit()"
+                (keydown.escape)="cancelEdit()"
+              />
+            } @else {
+              <button
+                type="button"
+                class="w-full rounded-control p-1 text-left enabled:cursor-pointer enabled:hover:bg-active"
+                [disabled]="!exercise.personal"
+                (click)="startEdit(exercise, 'name')"
+              >
+                {{ exercise.name | transloco }}
+              </button>
+            }
           </td>
-          <td class="py-3 text-soft">{{ 'measures.' + exercise.measure | transloco }}</td>
+
+          <!-- Muscle groups -->
+          <td class="relative py-2 pr-3">
+            <button
+              type="button"
+              class="w-full rounded-control p-1 text-left enabled:cursor-pointer enabled:hover:bg-active"
+              [disabled]="!exercise.personal"
+              (click)="startEdit(exercise, 'groups')"
+            >
+              <span class="flex flex-wrap gap-1">
+                @for (group of exercise.muscleGroups; track group) {
+                  <span class="rounded px-2 py-1 text-xs font-semibold" [class]="colors[group]">
+                    {{ group | transloco }}
+                  </span>
+                } @empty {
+                  –
+                }
+              </span>
+            </button>
+
+            @if (isEditing(exercise.id, 'groups')) {
+              <!-- Invisible layer: a click outside the list saves -->
+              <div class="fixed inset-0 z-10" (click)="saveEdit()"></div>
+
+              <div
+                #editInput
+                tabindex="-1"
+                role="group"
+                class="absolute top-full left-0 z-20 w-48 rounded-control border border-line bg-surface p-1 shadow-lg outline-none"
+                [attr.aria-label]="'exercises.groups' | transloco"
+                (keydown.enter)="saveEdit()"
+                (keydown.escape)="cancelEdit()"
+              >
+                @for (group of muscleGroups; track group.id) {
+                  <label class="flex cursor-pointer items-center gap-2 rounded-control px-2 py-1.5 hover:bg-canvas">
+                    <input
+                      type="checkbox"
+                      class="accent-accent"
+                      [checked]="editGroups().includes(group.name)"
+                      (change)="toggleGroup(group.name)"
+                    />
+                    {{ group.name | transloco }}
+                  </label>
+                }
+              </div>
+            }
+          </td>
+
+          <!-- Measure -->
+          <td class="py-2 pr-3 text-soft">
+            @if (isEditing(exercise.id, 'measure')) {
+              <select
+                #editInput
+                class="field px-2"
+                [attr.aria-label]="'exercises.measure' | transloco"
+                [ngModel]="editMeasure()"
+                (ngModelChange)="editMeasure.set($event); saveEdit()"
+                (blur)="saveEdit()"
+                (keydown.escape)="cancelEdit()"
+              >
+                @for (item of measures; track item) {
+                  <option [value]="item">{{ 'measures.' + item | transloco }}</option>
+                }
+              </select>
+            } @else {
+              <button
+                type="button"
+                class="w-full rounded-control p-1 text-left enabled:cursor-pointer enabled:hover:bg-active"
+                [disabled]="!exercise.personal"
+                (click)="startEdit(exercise, 'measure')"
+              >
+                {{ 'measures.' + exercise.measure | transloco }}
+              </button>
+            }
+          </td>
+
           <td class="py-3 text-soft first-letter:uppercase">
             @if (lastDate(exercise.id); as date) {
               {{ date | toDayLabel: language.current() }}
@@ -42,7 +135,13 @@
             }
           </td>
           <td class="py-3 text-soft">{{ exerciseSets(exercise.id).length }}</td>
-          <td class="py-3">{{ maxWeight(exercise.id) ? maxWeight(exercise.id) + ' kg' : '–' }}</td>
+          <td class="py-3">
+            @if (maxWeight(exercise.id); as weight) {
+              {{ weight }} kg
+            } @else {
+              –
+            }
+          </td>
           <td class="py-3">
             @if (exercise.personal) {
               <span class="font-semibold text-accent">{{ 'exercises.personal' | transloco }}</span>
@@ -50,38 +149,46 @@
               <span class="text-muted">{{ 'exercises.catalog' | transloco }}</span>
             }
           </td>
+
+          <!-- Delete -->
+          <td class="py-2 text-right">
+            @if (exercise.personal) {
+              <button
+                type="button"
+                class="h-8 w-8 cursor-pointer text-muted hover:text-accent"
+                [attr.aria-label]="'exercises.delete' | transloco"
+                (click)="exerciseToDelete.set(exercise)"
+              >
+                ✕
+              </button>
+            }
+          </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="7" class="py-6 text-center text-muted">{{ 'exercises.empty' | transloco }}</td>
+          <td colspan="8" class="py-6 text-center text-muted">{{ 'exercises.empty' | transloco }}</td>
         </tr>
       }
     </tbody>
   </table>
 
-  @if (totalPages() > 1) {
-    <div class="mt-4 flex items-center justify-center gap-3 text-sm text-muted">
-      <button
-        type="button"
-        class="btn btn-secondary disabled:opacity-50"
-        [disabled]="pageNumber() === 0"
-        (click)="previous()"
-      >
-        {{ 'workouts.previous' | transloco }}
-      </button>
-      <span>{{ pageNumber() + 1 }} / {{ totalPages() }}</span>
-      <button
-        type="button"
-        class="btn btn-secondary disabled:opacity-50"
-        [disabled]="pageNumber() === totalPages() - 1"
-        (click)="next()"
-      >
-        {{ 'workouts.next' | transloco }}
-      </button>
-    </div>
-  }
+  <app-pagination
+    [pageNumber]="pageNumber()"
+    [totalPages]="totalPages()"
+    (pageChanged)="pageNumber.set($event)"
+  />
 </div>
 
 @if (showForm()) {
   <app-exercise-form (created)="handleCreated()" (closed)="showForm.set(false)" />
+}
+
+<!-- Confirmation before deleting -->
+@if (exerciseToDelete(); as exercise) {
+  <app-confirm-dialog
+    [message]="'exercises.confirmDelete' | transloco: { name: (exercise.name | transloco) }"
+    confirmLabel="routines.delete"
+    (confirmed)="deleteExercise(exercise.id)"
+    (cancelled)="exerciseToDelete.set(null)"
+  />
 }
