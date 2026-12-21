@@ -11,7 +11,6 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const isAuthUrl = req.url.endsWith('/login') || req.url.endsWith('/refresh');
 
   if (token && req.url.startsWith(environment.apiUrl) && !isAuthUrl) {
-
     //- Refresh Token
     if (authService.isTokenExpired()) {
       return authService.refresh().pipe(

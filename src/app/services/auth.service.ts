@@ -20,9 +20,9 @@ export class AuthService {
   }
 
   login(request: LoginRequest): Observable<UserTokenResponse> {
-    return this.http.post<UserTokenResponse>(`${environment.apiUrl}/login`, request).pipe(
-      tap((response) => this.saveUser(response)),
-    );
+    return this.http
+      .post<UserTokenResponse>(`${environment.apiUrl}/login`, request)
+      .pipe(tap((response) => this.saveUser(response)));
   }
 
   refresh(): Observable<UserTokenResponse> {
