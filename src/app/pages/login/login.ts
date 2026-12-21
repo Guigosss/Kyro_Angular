@@ -7,7 +7,6 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   imports: [FormsModule, TranslocoPipe],
   selector: 'app-login',
-  styleUrl: './login.scss',
   templateUrl: './login.html',
 })
 export class Login {
@@ -22,7 +21,7 @@ export class Login {
     this.errorMessage.set('');
 
     this.authService.login({ username: this.username(), password: this.password() }).subscribe({
-      next: () => this.router.navigate(['/dashboard']),
+      next: () => this.router.navigate(['/home']),
       error: () => this.errorMessage.set('login.error'),
     });
   }

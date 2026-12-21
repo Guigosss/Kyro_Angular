@@ -9,7 +9,6 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-header',
   imports: [TranslocoPipe],
   templateUrl: './header.html',
-  styleUrl: './header.scss',
 })
 export class Header {
   private readonly router = inject(Router);

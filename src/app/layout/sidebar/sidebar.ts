@@ -15,18 +15,22 @@ interface NavSection {
 @Component({
   imports: [RouterLink, RouterLinkActive, TranslocoPipe],
   selector: 'app-sidebar',
-  styleUrl: './sidebar.scss',
   templateUrl: './sidebar.html',
 })
 export class Sidebar {
   protected readonly sections: NavSection[] = [
-    { items: [{ labelKey: 'nav.dashboard', path: '/dashboard' }] },
-    { titleKey: 'nav.encode', items: [
-        { labelKey: 'nav.workouts', path: 'workouts' },
-        { labelKey: 'nav.exercises',  path: 'exercises' },
-        { labelKey: 'nav.routines', path: 'routines' },
-      ]
+    { items: [{ labelKey: 'nav.home', path: '/home' }] },
+    {
+      titleKey: 'nav.encode',
+      items: [
+        { labelKey: 'nav.workouts', path: '/workouts' },
+        { labelKey: 'nav.exercises', path: '/exercises' },
+        { labelKey: 'nav.routines', path: '/routines' },
+      ],
     },
-    { titleKey: 'nav.analyze', items: []}
+    {
+      titleKey: 'nav.analyze',
+      items: [{ labelKey: 'nav.progression', path: '/progression' }],
+    },
   ];
 }

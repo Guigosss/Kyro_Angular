@@ -8,6 +8,5 @@ import { Footer } from '../footer/footer';
   selector: 'app-main-layout',
   imports: [RouterOutlet, Sidebar, Header, Footer],
   templateUrl: './main-layout.html',
-  styleUrl: './main-layout.scss',
 })
 export class MainLayout {}

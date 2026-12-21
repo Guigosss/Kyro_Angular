@@ -3,9 +3,7 @@ import { APP_NAME, APP_VERSION, TRAINING_CENTER } from '../../core/app-info';
 
 @Component({
   selector: 'app-footer',
-  imports: [],
   templateUrl: './footer.html',
-  styleUrl: './footer.scss',
 })
 export class Footer {
   protected readonly appName = APP_NAME;

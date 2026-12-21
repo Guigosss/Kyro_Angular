@@ -7,6 +7,7 @@ import { AVAILABLE_LANGS, DEFAULT_LANG, getInitialLang } from './core/i18n/langu
 import { TranslatedTitleStrategy } from './core/i18n/translated-title-strategy';
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 import { jwtInterceptor } from './interceptors/jwt-interceptor';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -24,6 +25,7 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
+    provideCharts(withDefaultRegisterables()),
     { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
   ],
 };
