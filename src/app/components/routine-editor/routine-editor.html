@@ -1,14 +1,15 @@
 <div class="mb-5 flex flex-wrap items-center gap-3">
   <input
     type="text"
-    class="h-10 min-w-0 flex-1 rounded-control border border-line bg-surface px-3 font-semibold"
+    class="field min-w-0 flex-1 text-base font-semibold"
     [placeholder]="'routines.name' | transloco"
     [attr.aria-label]="'routines.name' | transloco"
     [(ngModel)]="name"
   />
 
-  @if (routine()) {
+  @if (routine(); as routine) {
     <button type="button" class="btn btn-secondary" (click)="showConfirm.set(true)">{{ 'routines.delete' | transloco }}</button>
+    <a routerLink="/workouts/new" [queryParams]="{ routine: routine.id }" class="btn btn-secondary">{{ 'routines.start' | transloco }}</a>
   }
   <button
     type="button"
@@ -49,34 +50,7 @@
   }
 </ul>
 
-<!-- Add an exercise -->
-<div class="relative w-full sm:w-72">
-  <input
-    type="search"
-    class="h-10 w-full rounded-control border border-line bg-surface px-3 text-sm"
-    [placeholder]="'+ ' + ('routines.add' | transloco)"
-    [attr.aria-label]="'routines.add' | transloco"
-    [(ngModel)]="search"
-    (keydown.enter)="results().length && add(results()[0].id)"
-    (keydown.escape)="search.set('')"
-  />
-
-  @if (search().trim()) {
-    <ul class="absolute z-10 mt-1 w-full overflow-hidden rounded-control border border-line bg-surface shadow-sm">
-      @for (exercise of results(); track exercise.id) {
-        <li>
-          <button
-            type="button"
-            class="w-full cursor-pointer px-3 py-2 text-left text-sm hover:bg-canvas"
-            (click)="add(exercise.id)"
-          >{{ exercise.name | transloco }}</button>
-        </li>
-      } @empty {
-        <li class="px-3 py-2 text-sm text-muted">{{ 'routines.noResult' | transloco }}</li>
-      }
-    </ul>
-  }
-</div>
+<app-exercise-search [alreadyAdded]="exercises()" (selected)="add($event)" />
 
 <!-- Confirmation before deleting -->
 @if (showConfirm()) {

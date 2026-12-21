@@ -7,7 +7,6 @@ import { RoutineEditor } from '../../components/routine-editor/routine-editor';
 @Component({
   imports: [TranslocoPipe, RoutineEditor],
   selector: 'app-routines',
-  styleUrl: './routines.scss',
   templateUrl: './routines.html',
 })
 export class Routines implements OnInit {
@@ -17,7 +16,9 @@ export class Routines implements OnInit {
   selectedId = signal<number | null>(null);
   creating = signal(false);
 
-  selected = computed(() => this.routines().find((routine) => routine.id === this.selectedId()) ?? null);
+  selected = computed(
+    () => this.routines().find((routine) => routine.id === this.selectedId()) ?? null,
+  );
 
   ngOnInit() {
     this.loadRoutines();

@@ -1,63 +1,49 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { RoutineResponse } from '../../models/routine';
-import { ExerciseResponse } from '../../models/exercise';
-import { ExerciseService } from '../../services/exercise.service';
+import { ExerciseResponse, MUSCLE_COLORS } from '../../models/exercise';
 import { RoutineService } from '../../services/routine.service';
+import { ExerciseSearch } from '../exercise-search/exercise-search';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
-import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDragHandle,
+  CdkDropList,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
 
 @Component({
-  imports: [FormsModule, TranslocoPipe, ConfirmDialog, CdkDropList, CdkDrag, CdkDragHandle],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoPipe,
+    ConfirmDialog,
+    ExerciseSearch,
+    CdkDropList,
+    CdkDrag,
+    CdkDragHandle,
+  ],
   selector: 'app-routine-editor',
   styleUrl: './routine-editor.scss',
   templateUrl: './routine-editor.html',
 })
 export class RoutineEditor {
-  private readonly _exerciseService = inject(ExerciseService);
   private readonly _routineService = inject(RoutineService);
-  private readonly _transloco = inject(TranslocoService);
 
   routine = input<RoutineResponse | null>(null);
   saved = output<void>();
 
   name = signal('');
   exercises = signal<ExerciseResponse[]>([]);
-  allExercises = signal<ExerciseResponse[]>([]);
   errorMessage = signal('');
-  search = signal('');
   showConfirm = signal(false);
 
-  //- Exercises not yet in the routine
-  available = computed(() =>
-    this.allExercises().filter((exercise) => !this.exercises().some((e) => e.id === exercise.id)),
-  );
-
-  //- Search on the translated name, 6 results max
-  results = computed(() => {
-    const text = this.search().trim().toLowerCase();
-    if (!text) return [];
-    return this.available()
-      .filter((exercise) => this._transloco.translate(exercise.name).toLowerCase().includes(text))
-      .slice(0, 6);
-  });
-
-  colors: Record<string, string> = {
-    Chest: 'bg-red-100 text-red-700',
-    Back: 'bg-violet-100 text-violet-700',
-    Shoulder: 'bg-amber-100 text-amber-800',
-    Biceps: 'bg-emerald-100 text-emerald-700',
-    Triceps: 'bg-blue-100 text-blue-700',
-    Quadriceps: 'bg-cyan-100 text-cyan-800',
-    Ischio: 'bg-lime-100 text-lime-800',
-    Glutes: 'bg-pink-100 text-pink-700',
-    Calves: 'bg-stone-200 text-stone-700',
-  };
+  colors = MUSCLE_COLORS;
 
   constructor() {
-    this._exerciseService.findAll().subscribe((page) => this.allExercises.set(page.content));
-
     //- Fills the form each time another routine is selected
     effect(() => {
       const routine = this.routine();
@@ -67,12 +53,8 @@ export class RoutineEditor {
     });
   }
 
-  add(id: number) {
-    const exercise = this.allExercises().find((e) => e.id === id);
-    if (exercise) {
-      this.exercises.update((list) => [...list, exercise]);
-    }
-    this.search.set('');
+  add(exercise: ExerciseResponse) {
+    this.exercises.update((list) => [...list, exercise]);
   }
 
   remove(id: number) {
