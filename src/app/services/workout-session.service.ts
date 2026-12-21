@@ -14,7 +14,15 @@ export class WorkoutSessionService {
     return this.http.get<Page<WorkoutSessionResponse>>(`${this.apiUrl}?size=1000`);
   }
 
+  findById(id: number): Observable<WorkoutSessionResponse> {
+    return this.http.get<WorkoutSessionResponse>(`${this.apiUrl}/${id}`);
+  }
+
   create(request: WorkoutSessionRequest): Observable<void> {
     return this.http.post<void>(this.apiUrl, request);
+  }
+
+  update(id: number, request: WorkoutSessionRequest): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${id}`, request);
   }
 }

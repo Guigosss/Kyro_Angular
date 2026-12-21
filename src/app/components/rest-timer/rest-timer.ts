@@ -1,5 +1,6 @@
 import { Component, OnDestroy, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { formatTime } from '../../core/format-time';
 
 @Component({
   imports: [TranslocoPipe],
@@ -7,6 +8,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
   templateUrl: './rest-timer.html',
 })
 export class RestTimer implements OnDestroy {
+  formatTime = formatTime;
+
   total = 120;
   remaining = signal(0);
 
@@ -29,16 +32,8 @@ export class RestTimer implements OnDestroy {
   }
 
   progress() {
-    if (this.remaining() === 0) {
-      return 0;
-    }
+    if (this.remaining() === 0) return 0;
     return ((this.total - this.remaining()) / this.total) * 100;
-  }
-
-  formatTime(total: number) {
-    const mm = String(Math.floor(total / 60)).padStart(2, '0');
-    const ss = String(total % 60).padStart(2, '0');
-    return `${mm}:${ss}`;
   }
 
   ngOnDestroy() {

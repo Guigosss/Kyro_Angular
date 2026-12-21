@@ -1,3 +1,4 @@
+import { Measure } from './exercise';
 import { WorkoutSetRequest, WorkoutSetResponse } from './workout-set';
 
 export interface ExerciseWorkoutRequest {
@@ -8,5 +9,6 @@ export interface ExerciseWorkoutRequest {
 export interface ExerciseWorkoutResponse {
   exerciseId: number;
   exerciseName: string;
+  measure: Measure;
   sets: WorkoutSetResponse[];
 }

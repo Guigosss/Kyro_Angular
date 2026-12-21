@@ -1,57 +1,83 @@
-import { Component, computed, inject, OnInit, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { formatTime } from '../../core/format-time';
 import { ExerciseResponse } from '../../models/exercise';
+import { ExerciseWorkoutResponse } from '../../models/exercise-workout';
 import { WorkoutExercise, WorkoutSet } from '../../models/workout-exercise';
-import { ExerciseService } from '../../services/exercise.service';
+import { ExerciseSearch } from '../exercise-search/exercise-search';
 
 @Component({
-  imports: [FormsModule, TranslocoPipe],
+  imports: [FormsModule, TranslocoPipe, ExerciseSearch],
   selector: 'app-workout-exercises',
   styleUrl: './workout-exercises.scss',
   templateUrl: './workout-exercises.html',
 })
-export class WorkoutExercises implements OnInit {
-  private exerciseService = inject(ExerciseService);
-  private transloco = inject(TranslocoService);
-
-  allExercises = signal<ExerciseResponse[]>([]);
-  exercises = signal<WorkoutExercise[]>([]);
-  search = signal('');
-
-  //- Search on the translated name, without the exercises already added, 6 results max
-  results = computed(() => {
-    const text = this.search().trim().toLowerCase();
-    if (!text) return [];
-    return this.allExercises()
-      .filter((exercise) => !this.exercises().some((e) => e.id === exercise.id))
-      .filter((exercise) => this.transloco.translate(exercise.name).toLowerCase().includes(text))
-      .slice(0, 6);
-  });
-
+export class WorkoutExercises {
+  editing = input(false);
   startRest = output();
 
-  ngOnInit() {
-    this.exerciseService.findAll().subscribe((page) => {
-      this.allExercises.set(page.content);
-    });
+  exercises = signal<WorkoutExercise[]>([]);
+
+  formatTime = formatTime;
+
+  addExercise(exercise: ExerciseResponse) {
+    this.exercises.update((list) => [...list, this.createExercise(exercise)]);
   }
 
-  addExercise(id: number) {
-    const exercise = this.allExercises().find((e) => e.id === id);
-    const alreadyAdded = this.exercises().some((e) => e.id === id);
+  removeExercise(exercise: WorkoutExercise) {
+    this.exercises.update((list) => list.filter((e) => e.id !== exercise.id));
+  }
 
-    if (exercise && !alreadyAdded) {
-      this.exercises.update((list) => [
-        ...list,
-        { id: exercise.id, name: exercise.name, sets: signal([this.createSet()]) },
-      ]);
-    }
-    this.search.set('');
+  //- Fill the list with the exercises of a saved session (edit or repeat)
+  load(exercises: ExerciseWorkoutResponse[], done: boolean) {
+    this.exercises.set(
+      exercises.map((exercise) => ({
+        id: exercise.exerciseId,
+        name: exercise.exerciseName,
+        measure: exercise.measure,
+        sets: signal(
+          exercise.sets.map((set) => ({
+            weight: signal(set.weight ?? 0),
+            reps: signal(set.reps ?? 0),
+            durationSeconds: signal(set.durationSeconds ?? 0),
+            done: signal(done),
+          })),
+        ),
+      })),
+    );
+  }
+
+  //- Fill the list with the exercises of a routine, one empty set each
+  loadRoutine(exercises: ExerciseResponse[]) {
+    this.exercises.set(exercises.map((exercise) => this.createExercise(exercise)));
+  }
+
+  createExercise(exercise: ExerciseResponse): WorkoutExercise {
+    return {
+      id: exercise.id,
+      name: exercise.name,
+      measure: exercise.measure,
+      sets: signal([this.createSet()]),
+    };
   }
 
   createSet(): WorkoutSet {
-    return { weight: signal(0), reps: signal(0), done: signal(false) };
+    return {
+      weight: signal(0),
+      reps: signal(0),
+      durationSeconds: signal(0),
+      done: signal(false),
+    };
+  }
+
+  //- "1:30" -> 90, and "30" -> 30 minutes
+  changeDuration(set: WorkoutSet, input: HTMLInputElement) {
+    const [minutes, seconds] = input.value.split(':');
+    const total = (parseInt(minutes) || 0) * 60 + (parseInt(seconds) || 0);
+
+    set.durationSeconds.set(Math.max(0, total));
+    input.value = formatTime(set.durationSeconds());
   }
 
   addSet(exercise: WorkoutExercise) {

@@ -1,16 +1,16 @@
 <div class="grid grid-cols-12 items-start gap-4">
-  <app-workout-header class="col-span-12" (finished)="finish()" />
+  <app-workout-header class="col-span-12" [editing]="editId > 0" (finished)="finish()" />
 
   @if (errorMessage()) {
-    <p class="col-span-12 rounded-control bg-accent/10 px-4 py-3 text-sm text-accent">{{ errorMessage() | transloco }}</p>
+    <p class="alert col-span-12">{{ errorMessage() | transloco }}</p>
   }
 
   <!-- Left -->
-  <app-workout-exercises #workout class="col-span-12 lg:col-span-8" (startRest)="restTimer.start()" />
+  <app-workout-exercises #workout class="col-span-12 lg:col-span-8" [editing]="editId > 0" (startRest)="restTimer.start()" />
 
   <!-- Right -->
   <div class="col-span-12 flex flex-col gap-4 lg:sticky lg:top-6 lg:col-span-4">
-    <app-rest-timer #restTimer />
+    <app-rest-timer #restTimer [class.hidden]="editId > 0" />
     <app-workout-summary [exercises]="workout.exercises()" />
     <app-workout-notes />
   </div>

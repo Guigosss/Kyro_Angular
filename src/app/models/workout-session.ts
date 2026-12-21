@@ -13,5 +13,6 @@ export interface WorkoutSessionResponse {
   nom: string;
   date: string;
   notes: string;
+  durationSeconds: number | null;
   exercises: ExerciseWorkoutResponse[];
 }

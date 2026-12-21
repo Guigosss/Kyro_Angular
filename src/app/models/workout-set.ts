@@ -1,6 +1,7 @@
 export interface WorkoutSetRequest {
-  weight: number;
-  reps: number;
+  weight: number | null;
+  reps: number | null;
+  durationSeconds: number | null;
 }
 
 export interface WorkoutSetResponse {

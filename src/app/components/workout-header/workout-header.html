@@ -1,25 +1,25 @@
 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-semibold">{{ 'pages.newWorkout' | transloco }}</h1>
+  <h1 class="text-2xl font-semibold">{{ (editing() ? 'pages.editWorkout' : 'pages.newWorkout') | transloco }}</h1>
 
   <div class="flex gap-3">
     <a routerLink="/workouts" class="btn btn-secondary">{{ 'workout.cancel' | transloco }}</a>
-    <button type="button" class="btn btn-primary" (click)="finished.emit()">{{ 'workout.finish' | transloco }}</button>
+    <button type="button" class="btn btn-primary" (click)="finished.emit()">{{ (editing() ? 'workout.save' : 'workout.finish') | transloco }}</button>
   </div>
 </div>
 
-<div class="flex flex-wrap items-center justify-between gap-4 rounded-card border border-line bg-surface p-5">
+<div class="card flex flex-wrap items-center justify-between gap-4">
   <!-- Left -->
   <div class="flex flex-wrap items-center gap-3">
     <input
       type="text"
-      class="h-10 w-60 border border-line rounded-control bg-surface text-sm px-3"
+      class="field w-60"
       [placeholder]="'workout.nameLabel' | transloco"
       [attr.aria-label]="'workout.nameLabel' | transloco"
       [(ngModel)]="name"
     />
     <input
       type="date"
-      class="h-10 border border-line rounded-control bg-surface text-sm px-3"
+      class="field"
       [attr.aria-label]="'workout.dateLabel' | transloco"
       [(ngModel)]="date"
     />
@@ -29,7 +29,7 @@
   <div class="flex items-center gap-4">
     <div class="flex flex-col">
       <span class="text-xs text-muted">{{ 'workout.duration' | transloco }}</span>
-      <span class="text-xl leading-none font-semibold">{{ formatTime(seconds()) }}</span>
+      <span class="text-xl leading-none font-semibold">{{ formatDuration(seconds()) }}</span>
     </div>
     <button type="button" class="btn btn-secondary" (click)="togglePause()">
       {{ (isRunning() ? 'workout.pause' : 'workout.resume') | transloco }}
