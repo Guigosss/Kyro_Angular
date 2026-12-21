@@ -1,6 +1,6 @@
 <h1 class="text-2xl font-semibold mb-4">{{ 'pages.workouts' | transloco }}</h1>
 
-<div class="rounded-card border border-line bg-surface p-5">
+<div class="card">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <p class="text-sm text-muted first-letter:uppercase">
       {{ today.toLocaleDateString(language.current(), { month: 'long' }) }} :
@@ -11,7 +11,7 @@
 
     <select
       #choice
-      class="h-10 border border-line rounded-control bg-surface text-sm px-3"
+      class="field"
       [attr.aria-label]="'workouts.period' | transloco"
       (change)="changePeriod(choice.value)"
     >
@@ -35,10 +35,18 @@
       @for (session of pageSessions(); track session.id) {
         <tr class="border-b border-line hover:bg-canvas">
           <td class="py-3 font-medium first-letter:uppercase">{{ session.date | toDayLabel: language.current() }}</td>
-          <td class="py-3">{{ session.nom }}</td>
+          <td class="py-3">
+            <a [routerLink]="['/workouts', session.id]" class="font-medium hover:text-accent">{{ session.nom }}</a>
+          </td>
           <td class="py-3 text-soft">{{ session.exercises.length }}</td>
           <td class="py-3 text-soft">{{ countSets(session) }}</td>
-          <td class="py-3">{{ volume(session) ? (volume(session) | number) + ' kg' : '–' }}</td>
+          <td class="py-3">
+            @if (volume(session); as total) {
+              {{ total | number }} kg
+            } @else {
+              –
+            }
+          </td>
         </tr>
       } @empty {
         <tr>
@@ -48,20 +56,9 @@
     </tbody>
   </table>
 
-  @if (totalPages() > 1) {
-    <div class="mt-4 flex items-center justify-center gap-3 text-sm text-muted">
-      <button type="button" class="btn btn-secondary disabled:opacity-50" [disabled]="pageNumber() === 0" (click)="previous()">
-        {{ 'workouts.previous' | transloco }}
-      </button>
-      <span>{{ pageNumber() + 1 }} / {{ totalPages() }}</span>
-      <button
-        type="button"
-        class="btn btn-secondary disabled:opacity-50"
-        [disabled]="pageNumber() === totalPages() - 1"
-        (click)="next()"
-      >
-        {{ 'workouts.next' | transloco }}
-      </button>
-    </div>
-  }
+  <app-pagination
+    [pageNumber]="pageNumber()"
+    [totalPages]="totalPages()"
+    (pageChanged)="pageNumber.set($event)"
+  />
 </div>

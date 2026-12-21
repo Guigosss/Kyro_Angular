@@ -1,0 +1,51 @@
+<div class="mx-auto flex min-h-[75vh] max-w-xl flex-col items-center justify-center text-center">
+
+  <!-- Welcome -->
+  <p class="text-xs font-semibold tracking-widest text-muted uppercase">{{ today() }}</p>
+  <h1 class="mt-2 text-4xl font-bold">
+    {{ 'home.hello' | transloco }} <span class="capitalize">{{ authService.connectedUser()?.user?.username }}</span>
+  </h1>
+
+  <!-- Free workout -->
+  <a
+    routerLink="/workouts/new"
+    class="mt-7 inline-flex h-13 items-center gap-3 rounded-xl bg-accent px-9 text-lg font-semibold text-white shadow-lg shadow-accent/25 hover:bg-accent/90"
+  >
+    <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 2l11 6-11 6z" />
+    </svg>
+    {{ 'home.start' | transloco }}
+  </a>
+
+  <!-- Separator -->
+  <div class="mt-12 flex w-full items-center gap-4">
+    <span class="h-px flex-1 bg-line"></span>
+    <span class="text-sm text-muted">{{ 'home.fromRoutine' | transloco }}</span>
+    <span class="h-px flex-1 bg-line"></span>
+  </div>
+
+  <!-- Routines -->
+  <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+    @for (routine of routines(); track routine.id) {
+      <a
+        routerLink="/workouts/new"
+        [queryParams]="{ routine: routine.id }"
+        class="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm hover:bg-active"
+      >
+        <svg class="size-2.5 text-accent" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+          <path d="M1 0l9 5-9 5z" />
+        </svg>
+        <span class="font-semibold">{{ routine.name }}</span>
+        <span class="text-muted">{{ routine.exercises.length }} {{ 'routines.exercises' | transloco }}</span>
+      </a>
+    }
+
+    <a
+      routerLink="/routines"
+      class="inline-flex h-10 items-center rounded-full border border-dashed border-muted/50 px-5 text-sm font-medium text-muted hover:bg-active"
+    >
+      {{ 'home.allRoutines' | transloco }} →
+    </a>
+  </div>
+
+</div>

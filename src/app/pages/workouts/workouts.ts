@@ -1,16 +1,17 @@
 import { DecimalPipe, formatDate } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Pagination } from '../../components/pagination/pagination';
 import { LanguageService } from '../../core/i18n/language';
+import { getSets, getVolume } from '../../core/workout-stats';
 import { WorkoutSessionResponse } from '../../models/workout-session';
 import { WorkoutSessionService } from '../../services/workout-session.service';
 import { ToDayLabelPipe } from '../../pipes/to-day-label-pipe';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  imports: [DecimalPipe, ToDayLabelPipe, TranslocoPipe],
+  imports: [DecimalPipe, ToDayLabelPipe, TranslocoPipe, RouterLink, Pagination],
   selector: 'app-workouts',
-  styleUrl: './workouts.scss',
   templateUrl: './workouts.html',
 })
 export class Workouts implements OnInit {
@@ -32,10 +33,6 @@ export class Workouts implements OnInit {
     });
   }
 
-  month(date: string) {
-    return date.slice(0, 7);
-  }
-
   weekSessions() {
     const day = this.today.getDay() || 7;
 
@@ -51,7 +48,7 @@ export class Workouts implements OnInit {
 
   monthSessions() {
     const currentMonth = formatDate(this.today, 'yyyy-MM', 'en');
-    return this.sessions().filter((session) => this.month(session.date) === currentMonth);
+    return this.sessions().filter((session) => session.date.startsWith(currentMonth));
   }
 
   filteredSessions() {
@@ -80,45 +77,23 @@ export class Workouts implements OnInit {
     return Math.ceil(this.filteredSessions().length / this.pageSize);
   }
 
-  previous() {
-    this.pageNumber.update((page) => page - 1);
-  }
-
-  next() {
-    this.pageNumber.update((page) => page + 1);
-  }
-
   countSets(session: WorkoutSessionResponse) {
-    let total = 0;
-    for (const exercise of session.exercises) {
-      total += exercise.sets.length;
-    }
-    return total;
+    return getSets(session.exercises).length;
   }
 
   volume(session: WorkoutSessionResponse) {
-    let total = 0;
-    for (const exercise of session.exercises) {
-      for (const set of exercise.sets) {
-        total += (set.weight ?? 0) * (set.reps ?? 0);
-      }
-    }
-    return total;
+    return getVolume(session.exercises);
+  }
+
+  monthExercises() {
+    return this.monthSessions().flatMap((session) => session.exercises);
   }
 
   monthSets() {
-    let total = 0;
-    for (const session of this.monthSessions()) {
-      total += this.countSets(session);
-    }
-    return total;
+    return getSets(this.monthExercises()).length;
   }
 
   monthVolume() {
-    let total = 0;
-    for (const session of this.monthSessions()) {
-      total += this.volume(session);
-    }
-    return total;
+    return getVolume(this.monthExercises());
   }
 }
