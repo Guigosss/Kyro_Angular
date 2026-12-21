@@ -16,7 +16,6 @@
   --color-accent: #c8323c;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-logo: "Space Grotesk", system-ui, sans-serif;
 
   --radius-control: 6px;
   --radius-card: 8px;
@@ -40,5 +39,17 @@
 
   .btn-secondary {
     @apply border border-line bg-surface text-ink hover:bg-active;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-surface p-5;
+  }
+
+  .field {
+    @apply h-10 rounded-control border border-line bg-surface px-3 text-sm;
+  }
+
+  .alert {
+    @apply rounded-control bg-accent/10 px-4 py-3 text-sm text-accent;
   }
 }

@@ -1,20 +1,30 @@
 {
   "nav": {
     "encode": "Encoder",
-    "dashboard": "Tableau de bord",
+    "home": "Accueil",
     "workouts": "Séances",
     "exercises": "Exercices",
     "routines": "Routines",
-    "analyze": "Analyser"
+    "analyze": "Analyser",
+    "progression": "Progression"
   },
   "pages": {
-    "dashboard": "Tableau de bord",
+    "home": "Accueil",
     "login": "Connexion",
     "workouts": "Séances",
     "newWorkout": "Nouvelle séance",
     "exercises": "Exercices",
     "newExercise": "Nouvel exercice",
-    "routines": "Routines"
+    "routines": "Routines",
+    "editWorkout": "Modifier la séance",
+    "workoutDetail": "Détail de la séance",
+    "progression": "Progression"
+  },
+  "home": {
+    "hello": "Bonjour",
+    "start": "Démarrer la séance",
+    "fromRoutine": "ou repartir d'une routine",
+    "allRoutines": "Toutes les routines"
   },
   "header": {
     "language": "Langue",
@@ -48,6 +58,7 @@
     "resume": "Reprendre",
     "cancel": "Annuler",
     "finish": "Terminer la séance",
+    "save": "Enregistrer",
     "rest": "Repos {{ time }}",
     "restTimer": "Temps de repos",
     "skip": "Passer",
@@ -57,6 +68,7 @@
     "removeSet": "Supprimer la série",
     "addSet": "Ajouter une série",
     "addExercise": "Ajouter un exercice",
+    "removeExercise": "Supprimer l'exercice",
     "noExercise": "Aucun exercice, ajoute le premier ci-dessous",
     "summary": "Résumé",
     "exercises": "Exercices",
@@ -84,19 +96,32 @@
     "origin": "Origine",
     "personal": "Perso",
     "catalog": "Catalogue",
-    "measure": "Mesure"
+    "measure": "Mesure",
+    "errorSave": "Impossible de modifier l'exercice.",
+    "delete": "Supprimer l'exercice",
+    "errorDelete": "Impossible de supprimer l'exercice.",
+    "confirmDelete": "Supprimer « {{ name }} » ? Tes anciennes séances le garderont."
+  },
+  "workoutDetail": {
+    "edit": "Modifier",
+    "saveAsRoutine": "Enregistrer comme routine",
+    "repeat": "Répéter la séance",
+    "duration": "Durée",
+    "weightReps": "Poids × reps",
+    "muscles": "Muscles travaillés",
+    "noMuscles": "Aucun groupe musculaire",
+    "noNotes": "Aucune note",
+    "errorRoutine": "Impossible de créer la routine."
   },
   "routines": {
     "new": "Nouvelle routine",
     "name": "Nom de la routine",
     "exercises": "exercices",
-    "add": "Ajouter un exercice",
     "save": "Enregistrer",
     "delete": "Supprimer",
     "start": "Démarrer la séance",
     "empty": "Aucune routine pour l'instant",
     "select": "Choisis une routine ou crées-en une",
-    "noResult": "Aucun exercice trouvé",
     "confirmDelete": "Supprimer la routine « {{ name }} » ?",
     "move": "Déplacer"
   },

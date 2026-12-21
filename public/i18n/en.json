@@ -1,20 +1,30 @@
 {
   "nav": {
     "encode": "Encode",
-    "dashboard": "Dashboard",
+    "home": "Home",
     "workouts": "Workouts",
     "exercises": "Exercises",
     "routines": "Routines",
-    "analyze": "Analyze"
+    "analyze": "Analyze",
+    "progression": "Progress"
   },
   "pages": {
-    "dashboard": "Dashboard",
+    "home": "Home",
     "login": "Log in",
     "workouts": "Workouts",
     "newWorkout": "New workout",
     "exercises": "Exercises",
     "newExercise": "New exercise",
-    "routines": "Routines"
+    "routines": "Routines",
+    "editWorkout": "Edit workout",
+    "workoutDetail": "Workout details",
+    "progression": "Progress"
+  },
+  "home": {
+    "hello": "Hello",
+    "start": "Start workout",
+    "fromRoutine": "or start from a routine",
+    "allRoutines": "All routines"
   },
   "header": {
     "language": "Language",
@@ -48,6 +58,7 @@
     "resume": "Resume",
     "cancel": "Cancel",
     "finish": "Finish session",
+    "save": "Save",
     "rest": "Rest {{ time }}",
     "restTimer": "Rest timer",
     "skip": "Skip",
@@ -57,6 +68,7 @@
     "removeSet": "Remove set",
     "addSet": "Add set",
     "addExercise": "Add exercise",
+    "removeExercise": "Remove exercise",
     "noExercise": "No exercise yet, add your first one below",
     "summary": "Summary",
     "exercises": "Exercises",
@@ -77,19 +89,32 @@
     "origin": "Origin",
     "personal": "Personal",
     "catalog": "Catalog",
-    "measure": "Measure"
+    "measure": "Measure",
+    "errorSave": "Could not update the exercise.",
+    "delete": "Delete exercise",
+    "errorDelete": "Could not delete the exercise.",
+    "confirmDelete": "Delete \"{{ name }}\"? Your past workouts will keep it."
+  },
+  "workoutDetail": {
+    "edit": "Edit",
+    "saveAsRoutine": "Save as routine",
+    "repeat": "Repeat workout",
+    "duration": "Duration",
+    "weightReps": "Weight × reps",
+    "muscles": "Muscles worked",
+    "noMuscles": "No muscle group",
+    "noNotes": "No notes",
+    "errorRoutine": "Could not create the routine."
   },
   "routines": {
     "new": "New routine",
     "name": "Routine name",
     "exercises": "exercises",
-    "add": "Add an exercise",
     "save": "Save",
     "delete": "Delete",
     "start": "Start workout",
     "empty": "No routine yet",
     "select": "Pick a routine or create one",
-    "noResult": "No exercise found",
     "confirmDelete": "Delete the routine \"{{ name }}\"?",
     "move": "Move"
   },
