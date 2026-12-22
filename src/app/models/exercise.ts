@@ -16,7 +16,6 @@ export interface ExerciseResponse {
   measure: Measure;
 }
 
-//- Same ids as in the muscle_group table of the API
 export const MUSCLE_GROUPS = [
   { id: 1, name: 'Chest' },
   { id: 2, name: 'Back' },

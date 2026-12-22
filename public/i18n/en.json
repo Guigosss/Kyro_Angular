@@ -162,6 +162,11 @@
   "Quadriceps": "Quadriceps",
   "Glutes": "Glutes",
   "Calves": "Calves",
+  "progression": {
+    "weeklyVolume": "Weekly volume",
+    "formula": "Total weight lifted per week: sum of weight × reps over all sets.",
+    "average": "Average"
+  },
   "measures": {
     "REPS": "Reps",
     "DURATION": "Duration",

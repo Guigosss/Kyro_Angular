@@ -6,13 +6,7 @@ import { ExerciseForm } from '../../components/exercise-form/exercise-form';
 import { Pagination } from '../../components/pagination/pagination';
 import { LanguageService } from '../../core/i18n/language';
 import { getSets } from '../../core/workout-stats';
-import {
-  ExerciseResponse,
-  Measure,
-  MEASURES,
-  MUSCLE_COLORS,
-  MUSCLE_GROUPS,
-} from '../../models/exercise';
+import { ExerciseResponse, Measure, MEASURES, MUSCLE_COLORS, MUSCLE_GROUPS } from '../../models/exercise';
 import { WorkoutSessionResponse } from '../../models/workout-session';
 import { ToDayLabelPipe } from '../../pipes/to-day-label-pipe';
 import { ExerciseService } from '../../services/exercise.service';
@@ -120,13 +114,11 @@ export class Exercises implements OnInit {
     const measure = this.editMeasure();
     const groups = this.muscleGroups.filter((group) => this.editGroups().includes(group.name));
 
-    //- Show the new values right away
     const muscleGroups = groups.map((group) => group.name).sort();
     this.exercises.update((list) =>
       list.map((e) => (e.id === id ? { ...e, name, measure, muscleGroups } : e)),
     );
 
-    //- The API wants the ids of the groups, not their names
     const muscleGroupIds = groups.map((group) => group.id);
     this._exerciseService.update(id, { name, muscleGroupIds, measure }).subscribe({
       error: () => {

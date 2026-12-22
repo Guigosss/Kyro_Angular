@@ -169,6 +169,11 @@
   "Quadriceps": "Quadriceps",
   "Glutes": "Fessiers",
   "Calves": "Mollets",
+  "progression": {
+    "weeklyVolume": "Volume par semaine",
+    "formula": "Poids total soulevé par semaine : somme de poids × reps de toutes les séries.",
+    "average": "Moyenne"
+  },
   "measures": {
     "REPS": "Reps",
     "DURATION": "Durée",

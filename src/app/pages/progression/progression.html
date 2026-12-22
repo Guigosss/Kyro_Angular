@@ -1,0 +1,12 @@
+<h1 class="mb-6 text-2xl font-semibold">{{ 'pages.progression' | transloco }}</h1>
+
+<div class="card">
+  <div class="mb-6">
+    <h2 class="text-lg font-semibold">{{ 'progression.weeklyVolume' | transloco }}</h2>
+    <p class="text-sm text-muted">{{ 'progression.formula' | transloco }}</p>
+  </div>
+
+  <div class="relative h-96">
+    <canvas baseChart [data]="chartData()" [options]="chartOptions"></canvas>
+  </div>
+</div>
